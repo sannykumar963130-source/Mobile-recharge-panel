@@ -1,0 +1,1144 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सनी साइबर वर्ल्ड — मोबाइल रिचार्ज एवं डिजिटल सेवा पैनल</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .plan-card {
+      transition: all 0.18s ease;
+    }
+    .plan-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="smartphone" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">सनी साइबर वर्ल्ड</h1>
+            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ऑनलाइन
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">मोबाइल रिचार्ज एवं डिजिटल सेवा केंद्र • बिहार</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
+          <i data-lucide="wallet" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          <div class="leading-tight">
+            <span class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold block">वॉलेट बैलेंस</span>
+            <span id="wallet-balance-display" class="text-sm font-bold text-emerald-900">₹5,000.00</span>
+          </div>
+          <button id="open-add-money-btn" type="button" class="ml-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1 rounded-lg transition cursor-pointer">
+            + जोड़ें
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Sunny Cyber World Welcome Banner -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white p-5 sm:p-6 shadow-md">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-2.5 py-1 rounded-lg text-[11px] font-semibold text-indigo-50">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>सनी साइबर वर्ल्ड — अधिकृत डिजिटल रिचार्ज पोर्टल</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">सनी साइबर वर्ल्ड में आपका स्वागत है!</h2>
+          <p class="text-xs sm:text-sm text-indigo-100 max-w-2xl">
+            Jio, Airtel, Vi और BSNL का सुपरफास्ट प्रीपेड रिचार्ज, 5G अनलिमिटेड प्लान्स और हर सफल रिचार्ज पर तुरंत डिजिटल रसीद व 2% रिटेलर कैशबैक।
+          </p>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl px-3.5 py-2.5 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-indigo-200 font-semibold">सेवा समय</p>
+            <p class="text-sm font-bold">24×7 उपलब्ध</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl px-3.5 py-2.5 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-indigo-200 font-semibold">कमीशन</p>
+            <p class="text-sm font-bold text-emerald-300">2% इंस्टेंट</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Switcher Tabs (Recharge vs History) -->
+    <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="inline-flex bg-slate-200/70 p-1 rounded-xl">
+        <button id="nav-recharge-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>नया रिचार्ज</span>
+        </button>
+        <button id="nav-history-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-2">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span>रिचार्ज हिस्ट्री</span>
+          <span id="history-badge" class="bg-slate-300 text-slate-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg font-medium border border-indigo-100">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          हर रिचार्ज पर 2% इंस्टेंट कैशबैक
+        </span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: RECHARGE WORKSPACE -->
+    <section id="recharge-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Number, Operator, Summary -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="phone-call" class="w-4 h-4 text-indigo-600"></i>
+              मोबाइल विवरण दर्ज करें
+            </h2>
+            <span class="text-xs font-medium text-slate-400">प्रीपेड</span>
+          </div>
+
+          <!-- Mobile Number Input -->
+          <div>
+            <label for="mobile-input" class="block text-xs font-semibold text-slate-600 mb-1.5">10 अंकों का मोबाइल नंबर</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 text-sm font-bold text-slate-500 select-none">+91</span>
+              <input
+                id="mobile-input"
+                type="tel"
+                maxlength="10"
+                inputmode="numeric"
+                placeholder="9876543210"
+                class="w-full pl-12 pr-20 py-3 rounded-xl border border-slate-300 text-base font-semibold tracking-wider text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              />
+              <button id="clear-number-btn" type="button" class="hidden absolute right-3 text-xs text-slate-400 hover:text-slate-700 font-medium px-2 py-1 cursor-pointer">
+                साफ़ करें
+              </button>
+            </div>
+            <p id="mobile-error" class="hidden text-xs text-rose-600 font-medium mt-1.5"></p>
+            <!-- Quick Demo Numbers -->
+            <div class="mt-2.5 flex items-center flex-wrap gap-1.5">
+              <span class="text-[11px] text-slate-400 mr-1">डेमो नंबर:</span>
+              <button type="button" data-demo-num="9835012345" data-demo-op="jio" class="demo-num-btn text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 transition cursor-pointer">Jio (98350...)</button>
+              <button type="button" data-demo-num="9934156789" data-demo-op="airtel" class="demo-num-btn text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 transition cursor-pointer">Airtel (99341...)</button>
+              <button type="button" data-demo-num="9708234567" data-demo-op="vi" class="demo-num-btn text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-600 transition cursor-pointer">Vi (97082...)</button>
+              <button type="button" data-demo-num="9431098765" data-demo-op="bsnl" class="demo-num-btn text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition cursor-pointer">BSNL (94310...)</button>
+            </div>
+          </div>
+
+          <!-- Operator Selection -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-2">ऑपरेटर चुनें</label>
+            <div id="operator-grid" class="grid grid-cols-4 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Customer Name (Optional for Cyber Cafe Receipt) -->
+          <div>
+            <label for="customer-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">ग्राहक का नाम <span class="text-slate-400 font-normal">(वैकल्पिक — रसीद के लिए)</span></label>
+            <input
+              id="customer-name-input"
+              type="text"
+              maxlength="40"
+              placeholder="जैसे: राहुल कुमार"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <!-- Telecom Circle -->
+          <div>
+            <label for="circle-select" class="block text-xs font-semibold text-slate-600 mb-1.5">टेलीकॉम सर्कल</label>
+            <select id="circle-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="बिहार एवं झारखंड">बिहार एवं झारखंड (Bihar & Jharkhand)</option>
+              <option value="उत्तर प्रदेश (पूर्व)">उत्तर प्रदेश (पूर्व)</option>
+              <option value="उत्तर प्रदेश (पश्चिम)">उत्तर प्रदेश (पश्चिम)</option>
+              <option value="दिल्ली एनसीआर">दिल्ली एनसीआर</option>
+              <option value="महाराष्ट्र एवं गोवा">महाराष्ट्र एवं गोवा</option>
+              <option value="कोलकाता / पश्चिम बंगाल">कोलकाता / पश्चिम बंगाल</option>
+              <option value="मध्य प्रदेश एवं छत्तीसगढ़">मध्य प्रदेश एवं छत्तीसगढ़</option>
+              <option value="राजस्थान">राजस्थान</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Selected Plan Summary & Pay Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="receipt" class="w-4 h-4 text-indigo-600"></i>
+            रिचार्ज सारांश
+          </h3>
+
+          <div id="summary-empty" class="py-5 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/70">
+            <p class="text-sm text-slate-500 font-medium">दाईं ओर से कोई भी रिचार्ज प्लान चुनें</p>
+            <p class="text-xs text-slate-400 mt-1">प्लान चुनते ही कीमत और कैशबैक यहाँ दिखेगा</p>
+          </div>
+
+          <div id="summary-filled" class="hidden space-y-3">
+            <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="sum-op-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-600 text-white">JIO</span>
+                  <span id="sum-validity" class="text-xs font-semibold text-slate-700">28 दिन</span>
+                </div>
+                <p id="sum-data" class="text-sm font-bold text-slate-900 mt-1">2GB/दिन + Unlimited 5G</p>
+                <p id="sum-desc" class="text-xs text-slate-600 mt-0.5">Unlimited Calls, 100 SMS/दिन</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span id="sum-price" class="text-xl font-extrabold text-indigo-700">₹349</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 text-sm border-t border-slate-100 pt-3">
+              <div class="flex justify-between text-slate-600">
+                <span>प्लान राशि</span>
+                <span id="sum-base" class="font-semibold text-slate-900">₹349.00</span>
+              </div>
+              <div class="flex justify-between text-emerald-700">
+                <span>अनुमानित कैशबैक (2%)</span>
+                <span id="sum-cashback" class="font-semibold">+₹6.98</span>
+              </div>
+              <div class="flex justify-between text-base font-bold text-slate-900 border-t border-slate-100 pt-2">
+                <span>कुल देय राशि</span>
+                <span id="sum-total">₹349.00</span>
+              </div>
+            </div>
+
+            <button id="proceed-recharge-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>रिचार्ज के लिए आगे बढ़ें</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Plan Browser -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span id="plans-header-op">Jio</span> के प्रीपेड प्लान
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">अपनी ज़रूरत के अनुसार प्लान चुनें</p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-60">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="plan-search-input"
+              type="text"
+              placeholder="कीमत या डेटा खोजें (जैसे 349, 2GB)..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-slate-100">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Plans Grid -->
+        <div id="plans-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[600px] overflow-y-auto pr-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRANSACTION HISTORY -->
+    <section id="history-view" class="hidden space-y-5">
+      <!-- Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">कुल सफल रिचार्ज</p>
+            <p id="stat-count" class="text-xl font-extrabold text-slate-900">0</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">कुल रिचार्ज राशि</p>
+            <p id="stat-spent" class="text-xl font-extrabold text-slate-900">₹0.00</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-medium">कुल कैशबैक कमाया</p>
+            <p id="stat-cashback" class="text-xl font-extrabold text-emerald-700">₹0.00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-base font-bold text-slate-900">पिछले रिचार्ज लेन-देन</h2>
+          <button id="reset-history-btn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition cursor-pointer">
+            डेटा रीसेट करें
+          </button>
+        </div>
+
+        <div id="history-empty" class="py-12 px-4 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+            <i data-lucide="receipt" class="w-7 h-7"></i>
+          </div>
+          <p class="text-sm font-bold text-slate-700">अभी तक कोई रिचार्ज नहीं हुआ है</p>
+          <p class="text-xs text-slate-500 mt-1">नया रिचार्ज करने के बाद आपकी सभी रसीदें यहाँ दिखाई देंगी।</p>
+          <button id="go-to-recharge-btn" type="button" class="mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
+            पहला रिचार्ज करें
+          </button>
+        </div>
+
+        <div id="history-table-wrap" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3 px-4 font-semibold">ट्रांज़ैक्शन आईडी</th>
+                <th class="py-3 px-4 font-semibold">मोबाइल नंबर</th>
+                <th class="py-3 px-4 font-semibold">ऑपरेटर</th>
+                <th class="py-3 px-4 font-semibold">राशि</th>
+                <th class="py-3 px-4 font-semibold">भुगतान माध्यम</th>
+                <th class="py-3 px-4 font-semibold">दिनांक और समय</th>
+                <th class="py-3 px-4 font-semibold text-right">कार्रवाई</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">© 2026 सनी साइबर वर्ल्ड • मोबाइल रिचार्ज एवं डिजिटल सेवा केंद्र</p>
+      <p>विश्वसनीय सेवा • बिहार एवं झारखंड सर्कल • तुरंत रसीद और कैशबैक</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: ADD MONEY TO WALLET -->
+  <div id="add-money-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">वॉलेट में पैसे जोड़ें</h3>
+        <button type="button" data-close-modal="add-money-modal" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div>
+        <label for="add-money-input" class="block text-xs font-semibold text-slate-600 mb-1.5">राशि दर्ज करें (₹)</label>
+        <input id="add-money-input" type="number" min="10" max="50000" value="1000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <div class="flex gap-2 mt-2.5">
+          <button type="button" data-quick-add="500" class="quick-add-btn flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-xs font-bold text-slate-700 transition cursor-pointer">+₹500</button>
+          <button type="button" data-quick-add="1000" class="quick-add-btn flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-xs font-bold text-slate-700 transition cursor-pointer">+₹1,000</button>
+          <button type="button" data-quick-add="2000" class="quick-add-btn flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-xs font-bold text-slate-700 transition cursor-pointer">+₹2,000</button>
+        </div>
+      </div>
+      <button id="confirm-add-money-btn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer">
+        वॉलेट टॉप-अप करें
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CHECKOUT & PAYMENT CONFIRMATION -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">भुगतान की पुष्टि करें</h3>
+        <button type="button" data-close-modal="checkout-modal" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+        <div class="flex justify-between">
+          <span class="text-slate-500">मोबाइल नंबर</span>
+          <span id="chk-number" class="font-bold text-slate-900">+91 9876543210</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">ऑपरेटर / सर्कल</span>
+          <span id="chk-op-circle" class="font-semibold text-slate-800">Jio • बिहार एवं झारखंड</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">प्लान</span>
+          <span id="chk-plan" class="font-semibold text-slate-800">2GB/दिन (28 दिन)</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-indigo-700 border-t border-slate-200 pt-2">
+          <span>देय राशि</span>
+          <span id="chk-amount">₹349.00</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold text-slate-600 mb-2">भुगतान का तरीका चुनें</p>
+        <div class="space-y-2" id="payment-methods">
+          <label class="flex items-center justify-between p-3 rounded-xl border border-indigo-500 bg-indigo-50/40 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="payMethod" value="वॉलेट" checked class="accent-indigo-600" />
+              <span class="text-sm font-semibold text-slate-900">सनी साइबर वॉलेट</span>
+            </div>
+            <span id="chk-wallet-avail" class="text-xs font-bold text-emerald-700">उपलब्ध: ₹5,000.00</span>
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="payMethod" value="UPI" class="accent-indigo-600" />
+              <span class="text-sm font-semibold text-slate-900">UPI (GPay / PhonePe / Paytm)</span>
+            </div>
+            <span class="text-xs text-slate-400 font-medium">इंस्टेंट</span>
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="payMethod" value="कार्ड" class="accent-indigo-600" />
+              <span class="text-sm font-semibold text-slate-900">डेबिट / क्रेडिट कार्ड</span>
+            </div>
+            <span class="text-xs text-slate-400 font-medium">सुरक्षित</span>
+          </label>
+        </div>
+      </div>
+
+      <button id="confirm-pay-btn" type="button" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>भुगतान करें और रिचार्ज पूरा करें</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RECEIPT MODAL -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-5 text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900">रिचार्ज सफल रहा!</h3>
+        <p id="rec-subtitle" class="text-xs text-slate-500 mt-1">आपका रिचार्ज सफलतापूर्वक पूरा हो गया है।</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm text-left">
+        <div class="text-center pb-2 mb-1 border-b border-slate-200">
+          <p class="text-xs font-extrabold text-indigo-700 uppercase tracking-wide">सनी साइबर वर्ल्ड — डिजिटल रसीद</p>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500">ट्रांज़ैक्शन आईडी</span>
+          <div class="flex items-center gap-1.5">
+            <span id="rec-txid" class="font-mono font-bold text-slate-900 text-xs">TXN839201</span>
+            <button id="copy-txid-btn" type="button" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold cursor-pointer">कॉपी</button>
+          </div>
+        </div>
+        <div id="rec-cust-row" class="hidden flex justify-between">
+          <span class="text-slate-500">ग्राहक का नाम</span>
+          <span id="rec-customer" class="font-bold text-slate-900">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">मोबाइल नंबर</span>
+          <span id="rec-number" class="font-bold text-slate-900">+91 9876543210</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">ऑपरेटर</span>
+          <span id="rec-operator" class="font-semibold text-slate-800">Jio</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">प्लान विवरण</span>
+          <span id="rec-plan" class="font-semibold text-slate-800">₹349 (28 दिन)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">कैशबैक प्राप्त</span>
+          <span id="rec-cashback" class="font-bold text-emerald-700">+₹6.98</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">दिनांक</span>
+          <span id="rec-date" class="text-xs font-medium text-slate-600">09/12/2026</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="copy-whatsapp-receipt-btn" type="button" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>रसीद कॉपी करें</span>
+        </button>
+        <button type="button" data-close-modal="receipt-modal" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+          बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+    <i data-lucide="info" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+    <span id="toast-msg">संदेश</span>
+  </div>
+
+  <script>
+    // --- Grounded 2026 Operator & Plan Data ---
+    const OPERATORS = [
+      { id: 'jio', name: 'Jio', badge: 'bg-blue-600 text-white', ring: 'border-blue-600 bg-blue-50/60' },
+      { id: 'airtel', name: 'Airtel', badge: 'bg-rose-600 text-white', ring: 'border-rose-600 bg-rose-50/60' },
+      { id: 'vi', name: 'Vi', badge: 'bg-amber-500 text-white', ring: 'border-amber-500 bg-amber-50/60' },
+      { id: 'bsnl', name: 'BSNL', badge: 'bg-emerald-600 text-white', ring: 'border-emerald-600 bg-emerald-50/60' }
+    ];
+
+    const PLANS = {
+      jio: [
+        { id: 'jio-349', price: 349, validity: '28 दिन', data: '2GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन, JioHotstar + AI', cats: ['popular', '5g'], tag: 'सबसे लोकप्रिय' },
+        { id: 'jio-299', price: 299, validity: '28 दिन', data: '1.5GB/दिन', desc: 'Unlimited Calls, 100 SMS/दिन, JioTV', cats: ['popular'], tag: 'बेस्ट वैल्यू' },
+        { id: 'jio-399', price: 399, validity: '28 दिन', data: '2.5GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन, हैवी डेटा यूज़र्स के लिए', cats: ['5g'] },
+        { id: 'jio-189', price: 189, validity: '28 दिन', data: '2GB कुल डेटा', desc: 'Unlimited Calls, 300 SMS (लाइट यूज़र्स)', cats: ['popular'] },
+        { id: 'jio-629', price: 629, validity: '56 दिन', data: '2GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन', cats: ['5g'] },
+        { id: 'jio-899', price: 899, validity: '90 दिन', data: '2GB/दिन + 20GB एक्स्ट्रा + 5G', desc: 'Unlimited Calls, JioHotstar + Canva Pro Lite', cats: ['popular', '5g'], tag: '+20GB एक्स्ट्रा' },
+        { id: 'jio-3599', price: 3599, validity: '365 दिन', data: '2.5GB/दिन + Unlimited 5G', desc: 'पूरे साल का रिचार्ज, Unlimited Calls + OTT', cats: ['annual', '5g'], tag: 'वार्षिक पैक' },
+        { id: 'jio-49', price: 49, validity: '1 दिन', data: '25GB डेटा', desc: 'डेटा ऐड-ऑन पैक (मौजूदा प्लान के साथ)', cats: ['data'] }
+      ],
+      airtel: [
+        { id: 'air-349', price: 349, validity: '28 दिन', data: '1.5GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन, Apple Music', cats: ['popular', '5g'], tag: 'सबसे लोकप्रिय' },
+        { id: 'air-379', price: 379, validity: '28 दिन', data: '2GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन', cats: ['5g'] },
+        { id: 'air-449', price: 449, validity: '28 दिन', data: '4GB/दिन + Unlimited 5G', desc: 'Xstream Play + Google One 30GB क्लाउड स्टोरेज', cats: ['5g'], tag: '4GB/दिन' },
+        { id: 'air-199', price: 199, validity: '28 दिन', data: '2GB कुल डेटा', desc: 'Unlimited Calls, 100 SMS/दिन', cats: ['popular'] },
+        { id: 'air-649', price: 649, validity: '56 दिन', data: '2GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन', cats: ['5g'] },
+        { id: 'air-979', price: 979, validity: '84 दिन', data: '2GB/दिन + Unlimited 5G', desc: 'Unlimited Calls, 100 SMS/दिन', cats: ['popular', '5g'] },
+        { id: 'air-2249', price: 2249, validity: '365 दिन', data: '30GB कुल डेटा', desc: 'Unlimited Calls (कम डेटा वाले यूज़र्स के लिए)', cats: ['annual'] },
+        { id: 'air-3599', price: 3599, validity: '365 दिन', data: '2GB/दिन + Unlimited 5G', desc: 'वार्षिक प्लान, Unlimited Calls, 100 SMS/दिन', cats: ['annual', '5g'], tag: 'वार्षिक पैक' },
+        { id: 'air-49', price: 49, validity: '1 दिन', data: 'Unlimited डेटा', desc: '1 दिन के लिए अनलिमिटेड डेटा ऐड-ऑन', cats: ['data'] }
+      ],
+      vi: [
+        { id: 'vi-349', price: 349, validity: '28 दिन', data: '1.5GB/दिन', desc: 'Night Unlimited (12am-6am) + Weekend Rollover', cats: ['popular'], tag: 'नाइट अनलिमिटेड' },
+        { id: 'vi-299', price: 299, validity: '28 दिन', data: '1GB/दिन', desc: 'Unlimited Calls, 100 SMS/दिन, Weekend Rollover', cats: ['popular'] },
+        { id: 'vi-408', price: 408, validity: '28 दिन', data: '2GB/दिन', desc: 'SonyLIV सब्सक्रिप्शन + Unlimited Calls', cats: ['popular'], tag: 'SonyLIV' },
+        { id: 'vi-579', price: 579, validity: '56 दिन', data: '1.5GB/दिन', desc: 'Night Unlimited + Weekend Data Rollover', cats: ['popular'] },
+        { id: 'vi-979', price: 979, validity: '84 दिन', data: '2GB/दिन', desc: 'Vi Movies & TV बंडल + Half-day Unlimited', cats: ['popular'] },
+        { id: 'vi-3699', price: 3699, validity: '365 दिन', data: '2GB/दिन', desc: 'Disney+ Hotstar (1 साल) + Weekend Rollover', cats: ['annual'], tag: 'वार्षिक + OTT' },
+        { id: 'vi-151', price: 151, validity: '30 दिन', data: '4GB डेटा', desc: 'डेटा ऐड-ऑन + 3 महीने Hotstar Mobile', cats: ['data'] }
+      ],
+      bsnl: [
+        { id: 'bsnl-199', price: 199, validity: '28 दिन', data: '2GB/दिन', desc: 'Unlimited Local/STD/Roaming Calls, 100 SMS/दिन', cats: ['popular'], tag: 'किफायती' },
+        { id: 'bsnl-147', price: 147, validity: '24 दिन', data: '5GB कुल डेटा', desc: 'Unlimited Calls (कम बजट पैक)', cats: ['popular'] },
+        { id: 'bsnl-225', price: 225, validity: '30 दिन', data: '2.5GB/दिन', desc: 'Unlimited Calls, 100 SMS/दिन (बिहार सर्कल स्पेशल)', cats: ['popular'], tag: '30 दिन वैधता' },
+        { id: 'bsnl-347', price: 347, validity: '50 दिन', data: '2GB/दिन', desc: 'Unlimited Calls, 100 SMS/दिन', cats: ['popular'] },
+        { id: 'bsnl-997', price: 997, validity: '150 दिन', data: '2GB/दिन', desc: 'Unlimited Calls, 100 SMS/दिन (लंबी वैधता)', cats: ['popular'], tag: '150 दिन' },
+        { id: 'bsnl-2399', price: 2399, validity: '365 दिन', data: '2GB/दिन', desc: 'पूरे साल का बजट प्लान, Unlimited Calls', cats: ['annual'], tag: 'वार्षिक पैक' },
+        { id: 'bsnl-105', price: 105, validity: '7 दिन', data: '20GB डेटा', desc: 'डेटा वाउचर (केवल इंटरनेट)', cats: ['data'] }
+      ]
+    };
+
+    const CATEGORIES = [
+      { id: 'all', label: 'सभी प्लान' },
+      { id: 'popular', label: 'लोकप्रिय' },
+      { id: '5g', label: '5G अनलिमिटेड' },
+      { id: 'data', label: 'डेटा पैक' },
+      { id: 'annual', label: 'वार्षिक' }
+    ];
+
+    // --- State Management ---
+    const STORAGE_KEY = 'quickpay_recharge_state_v1';
+    let state = {
+      walletBalance: 5000.00,
+      selectedOperator: 'jio',
+      selectedCategory: 'all',
+      searchQuery: '',
+      mobileNumber: '',
+      selectedPlan: null,
+      transactions: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.walletBalance === 'number') state.walletBalance = parsed.walletBalance;
+          if (Array.isArray(parsed.transactions)) state.transactions = parsed.transactions;
+        }
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          walletBalance: state.walletBalance,
+          transactions: state.transactions
+        }));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    // --- Helpers ---
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function validateMobile(num) {
+      return /^[6-9]\d{9}$/.test(num);
+    }
+
+    // --- Rendering Functions ---
+    function renderWallet() {
+      document.getElementById('wallet-balance-display').textContent = formatINR(state.walletBalance);
+      document.getElementById('chk-wallet-avail').textContent = 'उपलब्ध: ' + formatINR(state.walletBalance);
+    }
+
+    function renderOperators() {
+      const grid = document.getElementById('operator-grid');
+      grid.innerHTML = OPERATORS.map(op => {
+        const active = state.selectedOperator === op.id;
+        return `
+          <button
+            type="button"
+            data-op="${op.id}"
+            class="op-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border-2 transition cursor-pointer ${active ? op.ring : 'border-slate-200 bg-white hover:border-slate-300'}"
+          >
+            <span class="w-8 h-8 rounded-full ${op.badge} text-xs font-extrabold flex items-center justify-center mb-1">${op.name[0]}</span>
+            <span class="text-xs font-bold text-slate-800">${op.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryTabs() {
+      const wrap = document.getElementById('category-tabs');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            class="cat-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${active ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPlans() {
+      const opObj = OPERATORS.find(o => o.id === state.selectedOperator);
+      document.getElementById('plans-header-op').textContent = opObj ? opObj.name : '';
+
+      const allPlans = PLANS[state.selectedOperator] || [];
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = allPlans.filter(p => {
+        const catMatch = state.selectedCategory === 'all' || p.cats.includes(state.selectedCategory);
+        const searchMatch = !q ||
+          String(p.price).includes(q) ||
+          p.data.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.validity.toLowerCase().includes(q);
+        return catMatch && searchMatch;
+      });
+
+      const container = document.getElementById('plans-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-10 text-center border border-dashed border-slate-200 rounded-xl">
+            <p class="text-sm font-semibold text-slate-600">इस श्रेणी में कोई प्लान नहीं मिला</p>
+            <p class="text-xs text-slate-400 mt-1">कृपया दूसरा फ़िल्टर या खोज शब्द आज़माएं।</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(plan => {
+        const isSelected = state.selectedPlan && state.selectedPlan.id === plan.id;
+        return `
+          <div
+            data-plan-id="${plan.id}"
+            class="plan-card relative rounded-xl border-2 p-4 cursor-pointer flex flex-col justify-between ${isSelected ? 'border-indigo-600 bg-indigo-50/40' : 'border-slate-200 bg-white hover:border-indigo-300'}"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-xl font-extrabold text-slate-900">₹${plan.price}</span>
+                ${plan.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">${plan.tag}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-3 text-xs font-semibold text-slate-700 mb-2">
+                <span class="bg-slate-100 px-2 py-0.5 rounded-md">वैधता: ${plan.validity}</span>
+                <span class="text-indigo-700">${plan.data}</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">${plan.desc}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-emerald-700">2% कैशबैक: ₹${(plan.price * 0.02).toFixed(2)}</span>
+              <span class="text-xs font-bold ${isSelected ? 'text-indigo-700' : 'text-slate-600'}">
+                ${isSelected ? 'चयनित ✓' : 'चुनें →'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const emptyEl = document.getElementById('summary-empty');
+      const filledEl = document.getElementById('summary-filled');
+
+      if (!state.selectedPlan) {
+        emptyEl.classList.remove('hidden');
+        filledEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      filledEl.classList.remove('hidden');
+
+      const opObj = OPERATORS.find(o => o.id === state.selectedOperator);
+      const p = state.selectedPlan;
+      const cashback = p.price * 0.02;
+
+      const badgeEl = document.getElementById('sum-op-badge');
+      badgeEl.textContent = opObj ? opObj.name.toUpperCase() : '';
+      badgeEl.className = `text-[11px] font-bold px-2 py-0.5 rounded-md ${opObj ? opObj.badge : 'bg-indigo-600 text-white'}`;
+
+      document.getElementById('sum-validity').textContent = p.validity;
+      document.getElementById('sum-data').textContent = p.data;
+      document.getElementById('sum-desc').textContent = p.desc;
+      document.getElementById('sum-price').textContent = '₹' + p.price;
+      document.getElementById('sum-base').textContent = formatINR(p.price);
+      document.getElementById('sum-cashback').textContent = '+' + formatINR(cashback);
+      document.getElementById('sum-total').textContent = formatINR(p.price);
+    }
+
+    function renderHistory() {
+      const count = state.transactions.length;
+      document.getElementById('history-badge').textContent = count;
+      document.getElementById('stat-count').textContent = count;
+
+      const totalSpent = state.transactions.reduce((acc, t) => acc + t.amount, 0);
+      const totalCashback = state.transactions.reduce((acc, t) => acc + t.cashback, 0);
+
+      document.getElementById('stat-spent').textContent = formatINR(totalSpent);
+      document.getElementById('stat-cashback').textContent = formatINR(totalCashback);
+
+      const emptyEl = document.getElementById('history-empty');
+      const wrapEl = document.getElementById('history-table-wrap');
+      const tbody = document.getElementById('history-tbody');
+
+      if (count === 0) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+
+      tbody.innerHTML = state.transactions.map(tx => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-mono text-xs font-bold text-slate-700">${tx.id}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">+91 ${tx.mobile}</td>
+          <td class="py-3 px-4">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">${tx.operatorName}</span>
+          </td>
+          <td class="py-3 px-4 font-bold text-slate-900">₹${tx.amount}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${tx.method}</td>
+          <td class="py-3 px-4 text-xs text-slate-500">${tx.dateStr}</td>
+          <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+            <button type="button" data-receipt-id="${tx.id}" class="view-rec-btn text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">रसीद</button>
+            <button type="button" data-repeat-id="${tx.id}" class="repeat-btn text-xs font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer">दोबारा करें</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function switchView(view) {
+      const recView = document.getElementById('recharge-view');
+      const histView = document.getElementById('history-view');
+      const recBtn = document.getElementById('nav-recharge-btn');
+      const histBtn = document.getElementById('nav-history-btn');
+
+      if (view === 'recharge') {
+        recView.classList.remove('hidden');
+        histView.classList.add('hidden');
+        recBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-2';
+        histBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-2';
+      } else {
+        recView.classList.add('hidden');
+        histView.classList.remove('hidden');
+        histBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-sm transition cursor-pointer flex items-center gap-2';
+        recBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-2';
+      }
+    }
+
+    function showReceiptModal(tx) {
+      window.__lastReceiptTx = tx;
+      document.getElementById('rec-txid').textContent = tx.id;
+      const custRow = document.getElementById('rec-cust-row');
+      if (tx.customerName) {
+        document.getElementById('rec-customer').textContent = tx.customerName;
+        custRow.classList.remove('hidden');
+      } else {
+        custRow.classList.add('hidden');
+      }
+      document.getElementById('rec-number').textContent = '+91 ' + tx.mobile;
+      document.getElementById('rec-operator').textContent = tx.operatorName + ' (' + tx.circle + ')';
+      document.getElementById('rec-plan').textContent = `₹${tx.amount} (${tx.validity})`;
+      document.getElementById('rec-cashback').textContent = '+' + formatINR(tx.cashback);
+      document.getElementById('rec-date').textContent = tx.dateStr;
+      openModal('receipt-modal');
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderWallet();
+      renderOperators();
+      renderCategoryTabs();
+      renderPlans();
+      renderSummary();
+      renderHistory();
+      if (window.lucide) lucide.createIcons();
+
+      // View switcher
+      document.getElementById('nav-recharge-btn').addEventListener('click', () => switchView('recharge'));
+      document.getElementById('nav-history-btn').addEventListener('click', () => switchView('history'));
+      document.getElementById('go-to-recharge-btn').addEventListener('click', () => switchView('recharge'));
+
+      // Mobile Input
+      const mobileInput = document.getElementById('mobile-input');
+      const clearBtn = document.getElementById('clear-number-btn');
+      const mobileError = document.getElementById('mobile-error');
+
+      mobileInput.addEventListener('input', (e) => {
+        const cleaned = e.target.value.replace(/\D/g, '').slice(0, 10);
+        e.target.value = cleaned;
+        state.mobileNumber = cleaned;
+        clearBtn.classList.toggle('hidden', cleaned.length === 0);
+        if (cleaned.length === 10 && !validateMobile(cleaned)) {
+          mobileError.textContent = 'कृपया 6, 7, 8 या 9 से शुरू होने वाला मान्य 10 अंकों का नंबर दर्ज करें।';
+          mobileError.classList.remove('hidden');
+        } else {
+          mobileError.classList.add('hidden');
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        mobileInput.value = '';
+        state.mobileNumber = '';
+        clearBtn.classList.add('hidden');
+        mobileError.classList.add('hidden');
+        mobileInput.focus();
+      });
+
+      // Demo number quick fill
+      document.querySelectorAll('.demo-num-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const num = btn.getAttribute('data-demo-num');
+          const op = btn.getAttribute('data-demo-op');
+          mobileInput.value = num;
+          state.mobileNumber = num;
+          clearBtn.classList.remove('hidden');
+          mobileError.classList.add('hidden');
+
+          if (op !== state.selectedOperator) {
+            state.selectedOperator = op;
+            state.selectedPlan = null;
+            renderOperators();
+            renderPlans();
+            renderSummary();
+          }
+        });
+      });
+
+      // Operator selection (delegation)
+      document.getElementById('operator-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.op-btn');
+        if (!btn) return;
+        const newOp = btn.getAttribute('data-op');
+        if (newOp !== state.selectedOperator) {
+          state.selectedOperator = newOp;
+          state.selectedPlan = null;
+          renderOperators();
+          renderPlans();
+          renderSummary();
+        }
+      });
+
+      // Category tabs (delegation)
+      document.getElementById('category-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.selectedCategory = btn.getAttribute('data-cat');
+        renderCategoryTabs();
+        renderPlans();
+      });
+
+      // Search input
+      document.getElementById('plan-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderPlans();
+      });
+
+      // Plan selection (delegation)
+      document.getElementById('plans-container').addEventListener('click', (e) => {
+        const card = e.target.closest('.plan-card');
+        if (!card) return;
+        const planId = card.getAttribute('data-plan-id');
+        const list = PLANS[state.selectedOperator] || [];
+        state.selectedPlan = list.find(p => p.id === planId) || null;
+        renderPlans();
+        renderSummary();
+      });
+
+      // Proceed to checkout
+      document.getElementById('proceed-recharge-btn').addEventListener('click', () => {
+        if (!validateMobile(state.mobileNumber)) {
+          mobileError.textContent = 'आगे बढ़ने से पहले मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।';
+          mobileError.classList.remove('hidden');
+          mobileInput.focus();
+          showToast('कृपया मान्य मोबाइल नंबर दर्ज करें');
+          return;
+        }
+        if (!state.selectedPlan) {
+          showToast('कृपया एक प्लान चुनें');
+          return;
+        }
+
+        const opObj = OPERATORS.find(o => o.id === state.selectedOperator);
+        const circle = document.getElementById('circle-select').value;
+        document.getElementById('chk-number').textContent = '+91 ' + state.mobileNumber;
+        document.getElementById('chk-op-circle').textContent = `${opObj.name} • ${circle}`;
+        document.getElementById('chk-plan').textContent = `${state.selectedPlan.data} (${state.selectedPlan.validity})`;
+        document.getElementById('chk-amount').textContent = formatINR(state.selectedPlan.price);
+        renderWallet();
+        openModal('checkout-modal');
+      });
+
+      // Confirm payment & execute recharge
+      document.getElementById('confirm-pay-btn').addEventListener('click', () => {
+        const payBtn = document.getElementById('confirm-pay-btn');
+        const method = document.querySelector('input[name="payMethod"]:checked').value;
+        const plan = state.selectedPlan;
+        if (!plan) return;
+
+        if (method === 'वॉलेट' && state.walletBalance < plan.price) {
+          showToast('वॉलेट बैलेंस कम है! कृपया पैसे जोड़ें या UPI चुनें।');
+          return;
+        }
+
+        payBtn.disabled = true;
+        payBtn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin-slow"></span><span>प्रक्रिया जारी है...</span>';
+
+        setTimeout(() => {
+          const cashback = Number((plan.price * 0.02).toFixed(2));
+          if (method === 'वॉलेट') {
+            state.walletBalance = Number((state.walletBalance - plan.price + cashback).toFixed(2));
+          } else {
+            state.walletBalance = Number((state.walletBalance + cashback).toFixed(2));
+          }
+
+          const opObj = OPERATORS.find(o => o.id === state.selectedOperator);
+          const circle = document.getElementById('circle-select').value;
+          const now = new Date();
+          const dateStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          const custName = document.getElementById('customer-name-input').value.trim();
+          const tx = {
+            id: 'SCW' + Math.floor(100000 + Math.random() * 900000),
+            customerName: custName,
+            mobile: state.mobileNumber,
+            operatorId: state.selectedOperator,
+            operatorName: opObj.name,
+            circle: circle,
+            planId: plan.id,
+            amount: plan.price,
+            validity: plan.validity,
+            cashback: cashback,
+            method: method,
+            dateStr: dateStr
+          };
+
+          state.transactions.unshift(tx);
+          saveState();
+          renderWallet();
+          renderHistory();
+
+          payBtn.disabled = false;
+          payBtn.innerHTML = '<span>भुगतान करें और रिचार्ज पूरा करें</span>';
+          closeModal('checkout-modal');
+          showReceiptModal(tx);
+        }, 900);
+      });
+
+      // Add money modal
+      document.getElementById('open-add-money-btn').addEventListener('click', () => openModal('add-money-modal'));
+      document.querySelectorAll('.quick-add-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const addVal = Number(btn.getAttribute('data-quick-add'));
+          const inp = document.getElementById('add-money-input');
+          inp.value = (Number(inp.value) || 0) + addVal;
+        });
+      });
+
+      document.getElementById('confirm-add-money-btn').addEventListener('click', () => {
+        const amt = Number(document.getElementById('add-money-input').value);
+        if (!amt || amt < 10) {
+          showToast('कम से कम ₹10 दर्ज करें');
+          return;
+        }
+        state.walletBalance = Number((state.walletBalance + amt).toFixed(2));
+        saveState();
+        renderWallet();
+        closeModal('add-money-modal');
+        showToast(formatINR(amt) + ' वॉलेट में जोड़े गए!');
+      });
+
+      // Close modals
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      // Copy full WhatsApp/Customer receipt
+      document.getElementById('copy-whatsapp-receipt-btn').addEventListener('click', () => {
+        const tx = window.__lastReceiptTx;
+        if (!tx) return;
+        const lines = [
+          '✅ *सनी साइबर वर्ल्ड — रिचार्ज रसीद*',
+          `ट्रांज़ैक्शन आईडी: ${tx.id}`,
+          tx.customerName ? `ग्राहक: ${tx.customerName}` : null,
+          `मोबाइल नंबर: +91 ${tx.mobile}`,
+          `ऑपरेटर: ${tx.operatorName} (${tx.circle})`,
+          `प्लान: ₹${tx.amount} (${tx.validity})`,
+          `दिनांक: ${tx.dateStr}`,
+          'धन्यवाद! सनी साइबर वर्ल्ड में फिर पधारें।'
+        ].filter(Boolean).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(() => showToast('पूरी रसीद कॉपी हो गई!'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = lines;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('पूरी रसीद कॉपी हो गई!');
+        }
+      });
+
+      // Copy TXID
+      document.getElementById('copy-txid-btn').addEventListener('click', () => {
+        const text = document.getElementById('rec-txid').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('ट्रांज़ैक्शन आईडी कॉपी हो गई'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('ट्रांज़ैक्शन आईडी कॉपी हो गई');
+        }
+      });
+
+      // History table actions (delegation)
+      document.getElementById('history-tbody').addEventListener('click', (e) => {
+        const recBtn = e.target.closest('.view-rec-btn');
+        if (recBtn) {
+          const id = recBtn.getAttribute('data-receipt-id');
+          const tx = state.transactions.find(t => t.id === id);
+          if (tx) showReceiptModal(tx);
+          return;
+        }
+        const repBtn = e.target.closest('.repeat-btn');
+        if (repBtn) {
+          const id = repBtn.getAttribute('data-repeat-id');
+          const tx = state.transactions.find(t => t.id === id);
+          if (tx) {
+            state.mobileNumber = tx.mobile;
+            mobileInput.value = tx.mobile;
+            clearBtn.classList.remove('hidden');
+            state.selectedOperator = tx.operatorId;
+            const list = PLANS[tx.operatorId] || [];
+            state.selectedPlan = list.find(p => p.id === tx.planId) || null;
+            renderOperators();
+            renderPlans();
+            renderSummary();
+            switchView('recharge');
+            showToast('विवरण लोड हो गया — अब रिचार्ज करें');
+          }
+        }
+      });
+
+      // Reset data
+      document.getElementById('reset-history-btn').addEventListener('click', () => {
+        state.walletBalance = 5000.00;
+        state.transactions = [];
+        saveState();
+        renderWallet();
+        renderHistory();
+        showToast('वॉलेट और हिस्ट्री रीसेट हो गई');
+      });
+    });
+  </script>
+</body>
+</html>
+```
